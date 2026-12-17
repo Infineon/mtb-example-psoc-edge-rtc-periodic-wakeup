@@ -104,6 +104,12 @@ LDLIBS+=
 # Path to the linker script to use (if empty, use the default linker script).
 LINKER_SCRIPT=
 
+# IAR: the default Debug optimization (-Ol) prevents wake from Hibernate.
+# 'override' is required because IAR.mk assigns this variable later.
+ifeq ($(TOOLCHAIN),IAR)
+override _MTB_TOOLCHAIN_IAR__OPTIMIZATION:=-On
+endif
+
 # Custom pre-build commands to run.
 PREBUILD=
 

@@ -74,7 +74,6 @@
 #define RTC_IRQ_PRIORITY            (3U)
 #define LOOP_DELAY_MS               (50U)
 #define BTN_DEBOUNCE_DELAY          (100U)
-#define WAKEUP_DELAY_MS             (1U)
 
 
 /*******************************************************************************
@@ -405,10 +404,6 @@ int main(void)
 
                     /* Scenario: There is a need to configure all desired system Hibernate wake up sources */
                     Cy_SysPm_SetHibernateWakeupSource(CY_SYSPM_HIBERNATE_RTC_ALARM);
-
-                    /* Additional delay to ensure all operations complete */
-                    /* This delay is required for IAR compiler optimization */
-                    Cy_SysLib_Delay(WAKEUP_DELAY_MS);
 
                     /* Go to hibernate */
                     Cy_SysPm_SystemEnterHibernate();
